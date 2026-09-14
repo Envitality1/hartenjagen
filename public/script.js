@@ -1,10 +1,10 @@
-const PLAYERS = ["vince", "sam", "koen", "olivier", "boaz", "leon"];
+const PLAYERS = ["mynk", "sam", "koen", "tamir", "boaz", "leon"];
 
 const PLAYER_LABELS = {
-  vince: "Vince",
+  mynk: "Mynk",
   sam: "Sam",
   koen: "Koen",
-  olivier: "Tamir + Olivier",
+  tamir: "Tamir",
   boaz: "Boaz",
   leon: "Leon"
 };
