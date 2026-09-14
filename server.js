@@ -19,7 +19,7 @@ app.use(cors());
 app.use(bodyParser.json());
 app.use(express.static(path.join(__dirname, "public")));
 
-const PLAYERS = ["vince", "sam", "koen", "olivier", "boaz", "leon"];
+const PLAYERS = ["mynk", "sam", "koen", "tamir", "boaz", "leon"];
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,

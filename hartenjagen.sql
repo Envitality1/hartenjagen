@@ -1,15 +1,8 @@
--- =========================
--- HARTENJAGEN DATABASE SETUP
--- =========================
-
--- Drop oude tabellen (veilig bij reset)
+-- Oude data verwijderen
 DROP TABLE IF EXISTS scores;
 DROP TABLE IF EXISTS rounds;
 
--- =========================
--- SCORES TABLE
--- =========================
-
+-- Scores tabel
 CREATE TABLE scores (
     id SERIAL PRIMARY KEY,
     player VARCHAR(50) NOT NULL,
@@ -17,13 +10,9 @@ CREATE TABLE scores (
     created_at TIMESTAMP DEFAULT NOW()
 );
 
--- Index voor snelle berekeningen
 CREATE INDEX idx_scores_player ON scores(player);
 
--- =========================
--- ROUNDS HISTORY
--- =========================
-
+-- Rondes geschiedenis
 CREATE TABLE rounds (
     id SERIAL PRIMARY KEY,
     created_at TIMESTAMP DEFAULT NOW(),
@@ -32,12 +21,16 @@ CREATE TABLE rounds (
 
 CREATE INDEX idx_rounds_created_at ON rounds(created_at DESC);
 
+-- Nieuwe spelers met 0 punten
+INSERT INTO scores (player, points) VALUES
+('mynk', 0),
+('sam', 0),
+('koen', 0),
+('tamir', 0),
+('boaz', 0),
+('leon', 0);
 
-
--- =========================
--- TEST QUERY
--- =========================
-
+-- Controle
 SELECT player, SUM(points) AS total
 FROM scores
 GROUP BY player

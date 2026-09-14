@@ -18,10 +18,10 @@ export async function addRoundToSheet(scores) {
 
   const row = [
     timestamp,
-    scores.vince ?? 0,
+    scores.mynk ?? 0,
     scores.sam ?? 0,
     scores.koen ?? 0,
-    scores.olivier ?? 0,
+    scores.tamir ?? 0,
     scores.boaz ?? 0,
     scores.leon ?? 0,
   ];
