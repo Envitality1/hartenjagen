@@ -17,14 +17,14 @@ export async function addRoundToSheet(scores) {
   const timestamp = new Date().toLocaleString("nl-NL");
 
   const row = [
-    timestamp,
-    scores.mynk ?? 0,
-    scores.sam ?? 0,
-    scores.koen ?? 0,
-    scores.tamir ?? 0,
-    scores.boaz ?? 0,
-    scores.leon ?? 0,
-  ];
+  timestamp,
+  scores.tamir ?? 0,
+  scores.koen_thomas ?? 0,
+  scores.mynk_koen_d ?? 0,
+  scores.sam_vince ?? 0,
+  scores.boaz ?? 0,
+  scores.leon_olivier ?? 0,
+];
 
   // insert row at top (under headers)
   await sheets.spreadsheets.batchUpdate({

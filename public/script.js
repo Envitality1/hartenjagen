@@ -1,28 +1,34 @@
-const PLAYERS = ["mynk", "sam", "koen", "tamir", "boaz", "leon"];
+const PLAYERS = [
+  "tamir",
+  "koen_thomas",
+  "mynk_koen_d",
+  "sam_vince",
+  "boaz",
+  "leon_olivier"
+];
 
 const PLAYER_LABELS = {
-  mynk: "Mynk",
-  sam: "Sam",
-  koen: "Koen",
   tamir: "Tamir",
+  koen_thomas: "Koen B + Thomas",
+  mynk_koen_d: "Mynk + Koen D",
+  sam_vince: "Sam + Vince",
   boaz: "Boaz",
-  leon: "Leon"
+  leon_olivier: "Leon + Olivier"
 };
 
 async function loadScores() {
   const res = await fetch("/scores");
   const data = await res.json();
-  
+
   document.getElementById("scoreboard").innerHTML = `
     <table>
-      <tr><th>Speler</th><th>Totaal</th></tr>
+      <tr><th>Team</th><th>Totaal</th></tr>
       ${data.map(r => `
         <tr>
           <td>${PLAYER_LABELS[r.player] ?? r.player}</td>
           <td>${r.total}</td>
         </tr>
-`).join("")}
-
+      `).join("")}
     </table>
   `;
 }
@@ -44,9 +50,11 @@ async function loadHistory() {
     return `
       <div class="round">
         <strong>Ronde ${data.length - i}</strong>
-        <span class="time">${new Date(row.created_at).toLocaleString()}</span>
+        <span class="time">
+          ${new Date(row.created_at).toLocaleString()}
+        </span>
         <table>
-          <tr><th>Speler</th><th>Punten</th></tr>
+          <tr><th>Team</th><th>Punten</th></tr>
           ${entries || `<tr><td colspan="2">Geen punten</td></tr>`}
         </table>
       </div>
@@ -54,42 +62,40 @@ async function loadHistory() {
   }).join("");
 }
 
-
 document.getElementById("roundForm").addEventListener("submit", async e => {
   e.preventDefault();
 
   const scores = {};
-  PLAYERS.forEach(p => scores[p] = Number(document.getElementById(p).value));
 
-  await fetch("/add-round", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ scores })
+  PLAYERS.forEach(player => {
+    scores[player] = Number(document.getElementById(player).value);
   });
 
-  // Reset form to 0
-  PLAYERS.forEach(p => document.getElementById(p).value = 0);
+  try {
+    const res = await fetch("/add-round", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ scores })
+    });
 
-  // Refresh UI
-  await loadScores();
-  await loadHistory();
+    if (!res.ok) {
+      throw new Error(await res.text());
+    }
+
+    PLAYERS.forEach(player => {
+      document.getElementById(player).value = 0;
+    });
+
+    await loadScores();
+    await loadHistory();
+
+  } catch (error) {
+    console.error(error);
+    alert("Er ging iets mis bij het opslaan: " + error.message);
+  }
 });
 
-// Initial load
 loadScores();
 loadHistory();
-
-
-//TEAM NAMEN
-
-// Tamir + Olivier: Olimier
-
-//Alan + Leon: Lallan
-
-//Vince: Vince
-
-//Sam: Sam
-
-//Boax: Boaz
-
-//Koen: Koen
